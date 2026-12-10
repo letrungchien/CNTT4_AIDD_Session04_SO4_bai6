@@ -25,11 +25,17 @@ Tiêu chí hoàn thành:
 ## Bước 2
 
 ```text
-Mục tiêu: ...
-Bối cảnh: ...
-Ràng buộc: ...
+Mục tiêu: Cập nhật lệnh `list` trong `todo.js` để hiển thị `(hạn <ngày>)` cho các việc có trường `due`, đồng thời giữ nguyên định dạng cho việc không có hạn và dữ liệu cũ.
+
+Bối cảnh: Bước 1 đã hoàn thành: `todo.js` đã có hàm kiểm tra ngày `isValidDate` và lệnh `add` đã hỗ trợ `--han <YYYY-MM-DD>`, lưu trường `due` vào `todos.json` (việc không có `--han` không có trường `due`). Lệnh `list` hiện vẫn chỉ in `#<số> [ ] <tên việc>`.
+
+Ràng buộc: Chỉ sửa `todo.js`. Không cài gói npm. Chỉ cập nhật phần hiển thị của `list` (chưa thêm lệnh `due`). Không được làm thay đổi cách `list` in dữ liệu cũ (`mau_du_lieu/todos_cu.json` không có trường `due`). Lệnh `done` không được làm mất trường `due` của việc đã có hạn.
+
 Tiêu chí hoàn thành:
-- ...
+- Danh sách trộn việc có hạn và không hạn: sau `node todo.js add "A" --han 2026-12-20` và `node todo.js add "B"`, chạy `node todo.js list` in `#1 [ ] A (hạn 2026-12-20)` và `#2 [ ] B`.
+- Việc đã xong vẫn hiện hạn: sau `node todo.js done 1`, chạy `node todo.js list` in `#1 [x] A (hạn 2026-12-20)` và `todos.json` vẫn giữ `due: "2026-12-20"`.
+- Tương thích dữ liệu cũ: chép `mau_du_lieu/todos_cu.json` thành `todos.json`, chạy `node todo.js list` in đúng 3 dòng cũ không có `(hạn ...)` và thoát mã 0.
+- Danh sách rỗng giữ nguyên: khi chưa có `todos.json`, chạy `node todo.js list` in `Chưa có việc nào.` và chạy `node kiem_tra.js 2` đạt 14/14 tình huống.
 ```
 
 ## Bước 3
