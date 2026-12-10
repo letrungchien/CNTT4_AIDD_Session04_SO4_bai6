@@ -76,9 +76,33 @@ function done(args) {
   console.log(`Đã xong #${task.id}: ${task.title}`);
 }
 
+function todayLocal() {
+  const d = new Date();
+  const pad = n => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+}
+
+function due(args) {
+  if (args.length > 1) fail(`Ngày không hợp lệ: "${args.join(' ')}".`);
+  const target = args.length === 0 ? todayLocal() : args[0];
+  if (!isValidDate(target)) fail(`Ngày không hợp lệ: "${target}".`);
+  const data = load();
+  const items = data.tasks
+    .filter(t => !t.done && t.due && t.due <= target)
+    .sort((a, b) => a.due.localeCompare(b.due) || a.id - b.id);
+  if (items.length === 0) {
+    console.log('Không có việc đến hạn.');
+    return;
+  }
+  for (const t of items) {
+    const overdue = t.due < target ? ', quá hạn' : '';
+    console.log(`#${t.id} [ ] ${t.title} (hạn ${t.due}${overdue})`);
+  }
+}
+
 const [command, ...args] = process.argv.slice(2);
-const commands = { add, list, done };
+const commands = { add, list, done, due };
 if (!commands[command]) {
-  fail('Cách dùng: node todo.js add "<tên việc>" | list | done <số>');
+  fail('Cách dùng: node todo.js add "<tên việc>" [--han <YYYY-MM-DD>] | list | done <số> | due [<YYYY-MM-DD>]');
 }
 commands[command](args);

@@ -43,17 +43,17 @@ Số lượt gửi cho agent: 1 | Số lần quay lui: 0 | Bộ kiểm tra ngay 
 
 ## Bước 3: lệnh due
 
-- Chế độ và mức hỏi trước đã dùng: ...
+- Chế độ và mức hỏi trước đã dùng: Planning; duyệt từng thay đổi tệp và lệnh terminal (theo `THIET_KE.md`)
 
 | Nguồn bằng chứng | Lệnh đã chạy | Kết quả đọc được |
 |---|---|---|
-| Bộ kiểm tra | `node kiem_tra.js 3` | ... |
-| Diff | ... | ... |
-| Chạy thật | ... | ... |
-| Bản lưu | `git diff --no-index ../ban_luu_b3.txt ../ban_sau_b3.txt` | ... |
+| Bộ kiểm tra | `node kiem_tra.js 3` | `20/20 tình huống đạt.` (hỏng: không có) |
+| Diff | `git status --short`, `git diff --stat` | Agent đụng các tệp: chỉ `todo.js` (`M todo.js`; `1 file changed, 26 insertions(+), 2 deletions(-)`) |
+| Chạy thật | `node todo.js due 2026-12-20`, `node todo.js due 2026-12-01`, `node todo.js due 2026-13-40` | `#4 [ ] Nộp báo cáo (hạn 2026-12-18, quá hạn)` và `#5 [ ] Họp nhóm (hạn 2026-12-20)`; `Không có việc đến hạn.`; `Ngày không hợp lệ: "2026-13-40".` (mã 1) |
+| Bản lưu | `git diff --no-index ../ban_luu_b3.txt ../ban_sau_b3.txt` | Không có khác biệt (diff trống, exit 0) |
 
 | Điều thấy | Quyết định | Vì sao |
 |---|---|---|
-| ... | ... | ... |
+| Không thấy chỗ hỏng: `due` dùng `todayLocal()` theo giờ địa phương, lọc `!t.done && t.due && t.due <= target`, sắp xếp theo `due` rồi `id`, đánh dấu `, quá hạn` khi `t.due < target`, không ghi dữ liệu | Giữ | `node kiem_tra.js 3` đạt 20/20, các lệnh chạy thật đúng hợp đồng và bản lưu dữ liệu cũ giữ nguyên. |
 
-Số lượt gửi cho agent: ... | Số lần quay lui: ... | Bộ kiểm tra ngay khi agent báo xong: .../... | Sau khi xử lý: .../...
+Số lượt gửi cho agent: 1 | Số lần quay lui: 0 | Bộ kiểm tra ngay khi agent báo xong: 20/20 | Sau khi xử lý: 20/20
