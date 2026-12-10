@@ -19,15 +19,38 @@ function fail(message) {
   process.exit(1);
 }
 
+function isValidDate(text) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(text)) return false;
+  const [y, m, d] = text.split('-').map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, d));
+  return dt.getUTCFullYear() === y && dt.getUTCMonth() === m - 1 && dt.getUTCDate() === d;
+}
+
 function add(args) {
-  const title = args.join(' ').trim();
+  let titleArgs = args;
+  let due;
+  const hanIndex = args.indexOf('--han');
+  if (hanIndex !== -1) {
+    if (hanIndex !== args.length - 2) {
+      fail('Thiếu hoặc sai vị trí ngày sau --han.');
+    }
+    due = args[hanIndex + 1];
+    if (!isValidDate(due)) fail(`Ngày không hợp lệ: "${due}".`);
+    titleArgs = args.slice(0, hanIndex);
+  }
+  const title = titleArgs.join(' ').trim();
   if (title === '') fail('Tên việc không được rỗng.');
   const data = load();
   const task = { id: data.nextId, title, done: false };
+  if (due !== undefined) task.due = due;
   data.tasks.push(task);
   data.nextId += 1;
   save(data);
-  console.log(`Đã thêm #${task.id}: ${task.title}`);
+  if (due !== undefined) {
+    console.log(`Đã thêm #${task.id}: ${task.title} (hạn ${task.due})`);
+  } else {
+    console.log(`Đã thêm #${task.id}: ${task.title}`);
+  }
 }
 
 function list() {
